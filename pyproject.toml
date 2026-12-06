@@ -1,0 +1,33 @@
+[project]
+name = "sie-fixer"
+version = "0.1.0"
+description = "CI test-failure fixer that retrieves code with Superlinked SIE, patches in a sandbox, and reruns pytest."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{name = "Infer-a-Thon Track 2"}]
+dependencies = [
+  "sie-sdk>=0.11.6,<0.12",
+  "httpx>=0.28",
+  "numpy>=2",
+  "pytest>=8",
+  "fastapi>=0.115",
+  "uvicorn>=0.32",
+]
+
+[project.optional-dependencies]
+server = ["sie-server[local]==0.11.6"]
+
+[project.scripts]
+sie-fixer = "sie_fixer.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["sie_fixer*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

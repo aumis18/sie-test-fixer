@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.env
+.sie/
+results/tmp/
+results/live/*
+!results/live/.gitkeep
+sandbox-*/
+*.log
+!sample/ci_history/*.log

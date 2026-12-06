@@ -1,0 +1,13 @@
+{
+  "id": "dim_weight",
+  "title": "Cubed weight rounds half-even instead of up",
+  "group": "repair",
+  "gold_id": "src/wharf/dimweight.py::_ceil_pounds",
+  "edits": [
+    {
+      "path": "src/wharf/dimweight.py",
+      "old": "    return int(whole)",
+      "new": "    return int(raw)"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "tracking_regress",
+  "title": "A scan after delivery reopens transit",
+  "group": "repair",
+  "gold_id": "src/wharf/tracking.py::allowed_hops",
+  "edits": [
+    {
+      "path": "src/wharf/tracking.py",
+      "old": "        ScanStatus.DELIVERED: frozenset(),",
+      "new": "        ScanStatus.DELIVERED: frozenset({ScanStatus.IN_TRANSIT}),"
+    }
+  ]
+}

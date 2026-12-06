@@ -1,0 +1,18 @@
+{
+  "id": "zone_boundary",
+  "title": "Postal 45912 is priced on the high plains band",
+  "group": "repair",
+  "gold_id": "src/wharf/zones.py::bands",
+  "edits": [
+    {
+      "path": "src/wharf/zones.py",
+      "old": "        (450, 459, 4),",
+      "new": "        (450, 458, 4),"
+    },
+    {
+      "path": "src/wharf/zones.py",
+      "old": "        (460, 599, 5),",
+      "new": "        (459, 599, 5),"
+    }
+  ]
+}
