@@ -1,0 +1,9 @@
+04:14:16 INFO     sie_server.core.model_loader: Instantiating adapter for model 'sentence-transformers/all-MiniLM-L6-v2' (device=cpu)
+04:14:20 INFO     sie_server.core.model_loader: Model 'sentence-transformers/all-MiniLM-L6-v2' loaded successfully
+04:14:20 INFO     sie_server.core.model_loader: Instantiating adapter for model 'cross-encoder/ms-marco-MiniLM-L-6-v2' (device=cpu)
+04:14:20 INFO     sie_server.adapters._flash_base: BertFlashCrossEncoderAdapter requires CUDA. Using CrossEncoderAdapter for device 'cpu'. For optimal performance, use a Linux system with NVIDIA GPU.
+04:14:21 INFO     sie_server.core.model_loader: Model 'cross-encoder/ms-marco-MiniLM-L-6-v2' loaded successfully
+04:14:23 INFO     sie_server.core.model_loader: Instantiating adapter for model 'urchade/gliner_multi-v2.1' (device=cpu)
+04:14:33 INFO     sie_server.core.model_loader: Model 'urchade/gliner_multi-v2.1' loaded successfully
+04:14:33 INFO     sie_server.app.app_factory: Preload complete: 3/3 models loaded
+INFO:     Uvicorn running on http://127.0.0.1:8091 (Press CTRL+C to quit)

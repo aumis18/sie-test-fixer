@@ -1,0 +1,1749 @@
+{
+  "generated_at": "2026-12-05T04:17:30.770928+00:00",
+  "demo_evidence": true,
+  "patch_evidence": false,
+  "sie": {
+    "mode": "real",
+    "backend": "sie-server",
+    "base_url": "http://127.0.0.1:8091",
+    "device": "cpu",
+    "device_note": "Loopback runs are started with scripts/start_sie_cpu.sh --device cpu.",
+    "models": {
+      "encode": "sentence-transformers/all-MiniLM-L6-v2",
+      "score": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "extract": "urchade/gliner_multi-v2.1"
+    },
+    "server_reported_models": {
+      "encode": "sentence-transformers/all-MiniLM-L6-v2",
+      "score": "cross-encoder/ms-marco-MiniLM-L-6-v2"
+    },
+    "served_by": [
+      "local"
+    ],
+    "calls": [
+      "encode",
+      "score",
+      "extract"
+    ]
+  },
+  "probes": {
+    "summary": {
+      "n": 12,
+      "no_retrieval": {
+        "hit_at_1": 0.0,
+        "hit_at_5": 0.0,
+        "hits_at_1": 0,
+        "hits_at_5": 0
+      },
+      "keyword": {
+        "hit_at_1": 0.6667,
+        "hit_at_5": 0.8333,
+        "hits_at_1": 8,
+        "hits_at_5": 10
+      },
+      "sie_encode": {
+        "hit_at_1": 0.5833,
+        "hit_at_5": 0.9167,
+        "hits_at_1": 7,
+        "hits_at_5": 11
+      },
+      "sie_rerank": {
+        "hit_at_1": 0.6667,
+        "hit_at_5": 1.0,
+        "hits_at_1": 8,
+        "hits_at_5": 12
+      }
+    },
+    "rows": [
+      {
+        "id": "plateau",
+        "gold_id": "src/wharf/zones.py::bands",
+        "query": "A parcel addressed to postal 45912 was priced on the high plains tariff instead of the inland plateau band.",
+        "methods": {
+          "no_retrieval": {
+            "rank": null,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": []
+          },
+          "keyword": {
+            "rank": 2,
+            "hit_at_1": false,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/zones.py::assign_zone",
+                "score": 0.5833
+              },
+              {
+                "id": "src/wharf/zones.py::bands",
+                "score": 0.4167
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": 0.25
+              },
+              {
+                "id": "src/wharf/zones.py::prefix_in_band",
+                "score": 0.1667
+              },
+              {
+                "id": "src/wharf/address.py::normalize_address",
+                "score": 0.0833
+              }
+            ]
+          },
+          "sie_encode": {
+            "rank": 3,
+            "hit_at_1": false,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/zones.py::assign_zone",
+                "score": 0.4218
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": 0.3425
+              },
+              {
+                "id": "src/wharf/zones.py::bands",
+                "score": 0.3232
+              },
+              {
+                "id": "src/wharf/money.py::money",
+                "score": 0.2663
+              },
+              {
+                "id": "src/wharf/service.py::_quote",
+                "score": 0.2626
+              }
+            ]
+          },
+          "sie_rerank": {
+            "rank": 2,
+            "hit_at_1": false,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/zones.py::assign_zone",
+                "score": 2.4416
+              },
+              {
+                "id": "src/wharf/zones.py::bands",
+                "score": -0.5898
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": -9.0805
+              },
+              {
+                "id": "src/wharf/money.py::money",
+                "score": -11.2555
+              },
+              {
+                "id": "src/wharf/store.py::Store.create",
+                "score": -11.2873
+              }
+            ]
+          }
+        },
+        "rerank_ok": true,
+        "rerank_margin": 3.0314
+      },
+      {
+        "id": "cube",
+        "gold_id": "src/wharf/dimweight.py::_ceil_pounds",
+        "query": "An 18 by 12 by 8 inch carton was billed at 12 lb instead of rounding the cubed fraction up to the next pound.",
+        "methods": {
+          "no_retrieval": {
+            "rank": null,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": []
+          },
+          "keyword": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/dimweight.py::_ceil_pounds",
+                "score": 0.3846
+              },
+              {
+                "id": "src/wharf/dimweight.py::billable_weight_lb",
+                "score": 0.1538
+              },
+              {
+                "id": "src/wharf/dimweight.py::dimensional_weight_lb",
+                "score": 0.1538
+              },
+              {
+                "id": "src/wharf/money.py::money",
+                "score": 0.1538
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": 0.1538
+              }
+            ]
+          },
+          "sie_encode": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/dimweight.py::_ceil_pounds",
+                "score": 0.4688
+              },
+              {
+                "id": "src/wharf/dimweight.py::billable_weight_lb",
+                "score": 0.4656
+              },
+              {
+                "id": "src/wharf/dimweight.py::dimensional_weight_lb",
+                "score": 0.4032
+              },
+              {
+                "id": "src/wharf/ratecard.py::base_rate",
+                "score": 0.3982
+              },
+              {
+                "id": "src/wharf/dimweight.py::scale_weight_lb",
+                "score": 0.3829
+              }
+            ]
+          },
+          "sie_rerank": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/dimweight.py::_ceil_pounds",
+                "score": -1.0898
+              },
+              {
+                "id": "src/wharf/dimweight.py::dimensional_weight_lb",
+                "score": -7.9207
+              },
+              {
+                "id": "src/wharf/dimweight.py::billable_weight_lb",
+                "score": -7.9559
+              },
+              {
+                "id": "src/wharf/ratecard.py::base_rate",
+                "score": -9.6916
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": -9.7065
+              }
+            ]
+          }
+        },
+        "rerank_ok": true,
+        "rerank_margin": 6.8309
+      },
+      {
+        "id": "delivery",
+        "gold_id": "src/wharf/tracking.py::allowed_hops",
+        "query": "After the recipient signed, a later hub scan put the parcel back in transit and reopened the route.",
+        "methods": {
+          "no_retrieval": {
+            "rank": null,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": [
+              {
+                "id": "src/wharf/store.py::Store.scan",
+                "score": 1.0
+              }
+            ]
+          },
+          "keyword": {
+            "rank": 9,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": [
+              {
+                "id": "src/wharf/calendar.py::acceptance_day",
+                "score": 0.0833
+              },
+              {
+                "id": "src/wharf/calendar.py::add_business_days",
+                "score": 0.0833
+              },
+              {
+                "id": "src/wharf/quoting.py::promise_date",
+                "score": 0.0833
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": 0.0833
+              },
+              {
+                "id": "src/wharf/quoting.py::transit_business_days",
+                "score": 0.0833
+              }
+            ]
+          },
+          "sie_encode": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/tracking.py::allowed_hops",
+                "score": 0.2899
+              },
+              {
+                "id": "src/wharf/tracking.py::replay",
+                "score": 0.2682
+              },
+              {
+                "id": "src/wharf/quoting.py::transit_business_days",
+                "score": 0.2659
+              },
+              {
+                "id": "src/wharf/store.py::Store.scan",
+                "score": 0.2521
+              },
+              {
+                "id": "src/wharf/service.py::create_shipment",
+                "score": 0.2179
+              }
+            ]
+          },
+          "sie_rerank": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/tracking.py::allowed_hops",
+                "score": -8.3226
+              },
+              {
+                "id": "src/wharf/tracking.py::replay",
+                "score": -8.3391
+              },
+              {
+                "id": "src/wharf/store.py::Store.scan",
+                "score": -10.1376
+              },
+              {
+                "id": "src/wharf/quoting.py::transit_business_days",
+                "score": -10.3261
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": -10.4682
+              }
+            ]
+          }
+        },
+        "rerank_ok": true,
+        "rerank_margin": 0.0164
+      },
+      {
+        "id": "cutoff",
+        "gold_id": "src/wharf/calendar.py::acceptance_day",
+        "query": "A Friday tender after the local desk closed was given a promise that ignored the cutoff and did not roll to the next working day.",
+        "methods": {
+          "no_retrieval": {
+            "rank": null,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": []
+          },
+          "keyword": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/calendar.py::acceptance_day",
+                "score": 0.4667
+              },
+              {
+                "id": "src/wharf/calendar.py::add_business_days",
+                "score": 0.2667
+              },
+              {
+                "id": "src/wharf/quoting.py::promise_date",
+                "score": 0.2
+              },
+              {
+                "id": "src/wharf/quoting.py::transit_business_days",
+                "score": 0.2
+              },
+              {
+                "id": "src/wharf/audit.py::explain",
+                "score": 0.1333
+              }
+            ]
+          },
+          "sie_encode": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/calendar.py::acceptance_day",
+                "score": 0.4918
+              },
+              {
+                "id": "src/wharf/quoting.py::promise_date",
+                "score": 0.4583
+              },
+              {
+                "id": "src/wharf/claims.py::claim_deadline",
+                "score": 0.3157
+              },
+              {
+                "id": "src/wharf/claims.py::claim_accepted",
+                "score": 0.3032
+              },
+              {
+                "id": "src/wharf/calendar.py::next_business_day",
+                "score": 0.2804
+              }
+            ]
+          },
+          "sie_rerank": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/calendar.py::acceptance_day",
+                "score": 0.853
+              },
+              {
+                "id": "src/wharf/quoting.py::promise_date",
+                "score": -7.5513
+              },
+              {
+                "id": "src/wharf/quoting.py::transit_business_days",
+                "score": -10.5701
+              },
+              {
+                "id": "src/wharf/calendar.py::add_business_days",
+                "score": -10.6974
+              },
+              {
+                "id": "src/wharf/calendar.py::is_business_day",
+                "score": -10.8273
+              }
+            ]
+          }
+        },
+        "rerank_ok": true,
+        "rerank_margin": 8.4043
+      },
+      {
+        "id": "fuel",
+        "gold_id": "src/wharf/surcharges.py::fuel_surcharge",
+        "query": "The line haul matched the matrix but the fuel percentage on the invoice did not match this month's published factor.",
+        "methods": {
+          "no_retrieval": {
+            "rank": null,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": []
+          },
+          "keyword": {
+            "rank": 11,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": [
+              {
+                "id": "src/wharf/audit.py::explain",
+                "score": 0.1538
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": 0.1538
+              },
+              {
+                "id": "src/wharf/address.py::_tokens",
+                "score": 0.0769
+              },
+              {
+                "id": "src/wharf/cod.py::cod_line",
+                "score": 0.0769
+              },
+              {
+                "id": "src/wharf/labels.py::parse_tracking",
+                "score": 0.0769
+              }
+            ]
+          },
+          "sie_encode": {
+            "rank": 4,
+            "hit_at_1": false,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": 0.3661
+              },
+              {
+                "id": "src/wharf/audit.py::explain",
+                "score": 0.3451
+              },
+              {
+                "id": "src/wharf/store.py::quote_to_dict",
+                "score": 0.3122
+              },
+              {
+                "id": "src/wharf/surcharges.py::fuel_surcharge",
+                "score": 0.3114
+              },
+              {
+                "id": "src/wharf/surcharges.py::accessorial_total",
+                "score": 0.3103
+              }
+            ]
+          },
+          "sie_rerank": {
+            "rank": 2,
+            "hit_at_1": false,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/audit.py::explain",
+                "score": -5.9168
+              },
+              {
+                "id": "src/wharf/surcharges.py::fuel_surcharge",
+                "score": -7.3168
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": -8.2741
+              },
+              {
+                "id": "src/wharf/money.py::money",
+                "score": -10.6833
+              },
+              {
+                "id": "src/wharf/manifest.py::Manifest.header_total",
+                "score": -10.7443
+              }
+            ]
+          }
+        },
+        "rerank_ok": true,
+        "rerank_margin": 1.4
+      },
+      {
+        "id": "check",
+        "gold_id": "src/wharf/labels.py::check_digit",
+        "query": "The printed barcode number fails the carrier check digit, so the sort tunnel rejected the label.",
+        "methods": {
+          "no_retrieval": {
+            "rank": null,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": []
+          },
+          "keyword": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/labels.py::check_digit",
+                "score": 0.5833
+              },
+              {
+                "id": "src/wharf/labels.py::parse_tracking",
+                "score": 0.25
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": 0.25
+              },
+              {
+                "id": "src/wharf/labels.py::format_tracking",
+                "score": 0.1667
+              },
+              {
+                "id": "src/wharf/audit.py::explain",
+                "score": 0.0833
+              }
+            ]
+          },
+          "sie_encode": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/labels.py::check_digit",
+                "score": 0.7584
+              },
+              {
+                "id": "src/wharf/labels.py::parse_tracking",
+                "score": 0.3705
+              },
+              {
+                "id": "src/wharf/labels.py::format_tracking",
+                "score": 0.3493
+              },
+              {
+                "id": "src/wharf/zones.py::postal_prefix",
+                "score": 0.2857
+              },
+              {
+                "id": "src/wharf/zones.py::assign_zone",
+                "score": 0.2657
+              }
+            ]
+          },
+          "sie_rerank": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/labels.py::check_digit",
+                "score": 6.9021
+              },
+              {
+                "id": "src/wharf/tracking.py::History.rejected_count",
+                "score": -8.6507
+              },
+              {
+                "id": "src/wharf/labels.py::parse_tracking",
+                "score": -8.7119
+              },
+              {
+                "id": "src/wharf/labels.py::format_tracking",
+                "score": -8.7805
+              },
+              {
+                "id": "src/wharf/service.py::read_shipment",
+                "score": -9.2155
+              }
+            ]
+          }
+        },
+        "rerank_ok": true,
+        "rerank_margin": 15.5528
+      },
+      {
+        "id": "claim",
+        "gold_id": "src/wharf/claims.py::claim_accepted",
+        "query": "A damage report filed 11 days after delivery was accepted even though the rules close claims on day 10.",
+        "methods": {
+          "no_retrieval": {
+            "rank": null,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": []
+          },
+          "keyword": {
+            "rank": 3,
+            "hit_at_1": false,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/calendar.py::acceptance_day",
+                "score": 0.2
+              },
+              {
+                "id": "src/wharf/calendar.py::add_business_days",
+                "score": 0.2
+              },
+              {
+                "id": "src/wharf/claims.py::claim_accepted",
+                "score": 0.2
+              },
+              {
+                "id": "src/wharf/quoting.py::promise_date",
+                "score": 0.2
+              },
+              {
+                "id": "src/wharf/calendar.py::is_business_day",
+                "score": 0.1333
+              }
+            ]
+          },
+          "sie_encode": {
+            "rank": 2,
+            "hit_at_1": false,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/claims.py::claim_deadline",
+                "score": 0.4812
+              },
+              {
+                "id": "src/wharf/claims.py::claim_accepted",
+                "score": 0.4806
+              },
+              {
+                "id": "src/wharf/calendar.py::acceptance_day",
+                "score": 0.2824
+              },
+              {
+                "id": "src/wharf/quoting.py::promise_date",
+                "score": 0.235
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": 0.2349
+              }
+            ]
+          },
+          "sie_rerank": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/claims.py::claim_accepted",
+                "score": -4.0371
+              },
+              {
+                "id": "src/wharf/claims.py::claim_deadline",
+                "score": -5.3736
+              },
+              {
+                "id": "src/wharf/calendar.py::acceptance_day",
+                "score": -8.7313
+              },
+              {
+                "id": "src/wharf/tracking.py::allowed_hops",
+                "score": -10.3535
+              },
+              {
+                "id": "src/wharf/quoting.py::promise_date",
+                "score": -10.3756
+              }
+            ]
+          }
+        },
+        "rerank_ok": true,
+        "rerank_margin": 1.3366
+      },
+      {
+        "id": "oversize",
+        "gold_id": "src/wharf/surcharges.py::oversize_surcharge",
+        "query": "A piece whose length plus girth was 130 inches was rated as an ordinary parcel with no bulky fee.",
+        "methods": {
+          "no_retrieval": {
+            "rank": null,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": []
+          },
+          "keyword": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/surcharges.py::oversize_surcharge",
+                "score": 0.3571
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": 0.2143
+              },
+              {
+                "id": "src/wharf/surcharges.py::length_plus_girth",
+                "score": 0.2143
+              },
+              {
+                "id": "src/wharf/capacity.py::piece_cube",
+                "score": 0.1429
+              },
+              {
+                "id": "src/wharf/capacity.py::trailer_has_room",
+                "score": 0.1429
+              }
+            ]
+          },
+          "sie_encode": {
+            "rank": 2,
+            "hit_at_1": false,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/surcharges.py::length_plus_girth",
+                "score": 0.4194
+              },
+              {
+                "id": "src/wharf/surcharges.py::oversize_surcharge",
+                "score": 0.3976
+              },
+              {
+                "id": "src/wharf/capacity.py::piece_cube",
+                "score": 0.3307
+              },
+              {
+                "id": "src/wharf/dimweight.py::billable_weight_lb",
+                "score": 0.305
+              },
+              {
+                "id": "src/wharf/service.py::_quote",
+                "score": 0.2942
+              }
+            ]
+          },
+          "sie_rerank": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/surcharges.py::oversize_surcharge",
+                "score": -1.1288
+              },
+              {
+                "id": "src/wharf/surcharges.py::length_plus_girth",
+                "score": -6.2939
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": -9.5727
+              },
+              {
+                "id": "src/wharf/capacity.py::piece_cube",
+                "score": -10.4915
+              },
+              {
+                "id": "src/wharf/capacity.py::trailer_has_room",
+                "score": -11.1909
+              }
+            ]
+          }
+        },
+        "rerank_ok": true,
+        "rerank_margin": 5.1651
+      },
+      {
+        "id": "manifest",
+        "gold_id": "src/wharf/manifest.py::Manifest.header_total",
+        "query": "The trailer header total does not equal the sum of the shipment charges on the same manifest.",
+        "methods": {
+          "no_retrieval": {
+            "rank": null,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": []
+          },
+          "keyword": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/manifest.py::Manifest.header_total",
+                "score": 0.4
+              },
+              {
+                "id": "src/wharf/manifest.py::Manifest.balanced",
+                "score": 0.3
+              },
+              {
+                "id": "src/wharf/labels.py::check_digit",
+                "score": 0.2
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": 0.2
+              },
+              {
+                "id": "src/wharf/surcharges.py::accessorial_total",
+                "score": 0.2
+              }
+            ]
+          },
+          "sie_encode": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/manifest.py::Manifest.header_total",
+                "score": 0.4344
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": 0.3713
+              },
+              {
+                "id": "src/wharf/surcharges.py::accessorial_total",
+                "score": 0.3418
+              },
+              {
+                "id": "src/wharf/manifest.py::Manifest.balanced",
+                "score": 0.3408
+              },
+              {
+                "id": "src/wharf/surcharges.py::residential_surcharge",
+                "score": 0.3279
+              }
+            ]
+          },
+          "sie_rerank": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/manifest.py::Manifest.header_total",
+                "score": -0.2096
+              },
+              {
+                "id": "src/wharf/manifest.py::Manifest.balanced",
+                "score": -4.0373
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": -7.1071
+              },
+              {
+                "id": "src/wharf/labels.py::check_digit",
+                "score": -9.6311
+              },
+              {
+                "id": "src/wharf/audit.py::explain",
+                "score": -9.6379
+              }
+            ]
+          }
+        },
+        "rerank_ok": true,
+        "rerank_margin": 3.8277
+      },
+      {
+        "id": "address",
+        "gold_id": "src/wharf/address.py::normalize_address",
+        "query": "Unit 4B stayed on the street line and the suffix ST was not expanded, so the row missed the delivery file.",
+        "methods": {
+          "no_retrieval": {
+            "rank": null,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": []
+          },
+          "keyword": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/address.py::normalize_address",
+                "score": 0.2308
+              },
+              {
+                "id": "src/wharf/scans.py::parse_scan_row",
+                "score": 0.2308
+              },
+              {
+                "id": "src/wharf/address.py::_tokens",
+                "score": 0.1538
+              },
+              {
+                "id": "src/wharf/cod.py::cod_line",
+                "score": 0.1538
+              },
+              {
+                "id": "src/wharf/manifest.py::Manifest.header_total",
+                "score": 0.1538
+              }
+            ]
+          },
+          "sie_encode": {
+            "rank": 11,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": [
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": 0.3287
+              },
+              {
+                "id": "src/wharf/store.py::Store.create",
+                "score": 0.3097
+              },
+              {
+                "id": "src/wharf/store.py::Store.get",
+                "score": 0.2896
+              },
+              {
+                "id": "src/wharf/store.py::Store.scan",
+                "score": 0.2882
+              },
+              {
+                "id": "src/wharf/service.py::read_shipment",
+                "score": 0.2878
+              }
+            ]
+          },
+          "sie_rerank": {
+            "rank": 3,
+            "hit_at_1": false,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/service.py::read_shipment",
+                "score": -6.1555
+              },
+              {
+                "id": "src/wharf/store.py::Store.scan",
+                "score": -6.75
+              },
+              {
+                "id": "src/wharf/address.py::normalize_address",
+                "score": -6.9604
+              },
+              {
+                "id": "src/wharf/store.py::Store.get",
+                "score": -7.0843
+              },
+              {
+                "id": "src/wharf/store.py::Store.create",
+                "score": -8.3099
+              }
+            ]
+          }
+        },
+        "rerank_ok": true,
+        "rerank_margin": 0.5945
+      },
+      {
+        "id": "holiday",
+        "gold_id": "src/wharf/calendar.py::is_business_day",
+        "query": "Christmas fell on a Friday and the promise engine still counted that holiday as a working day.",
+        "methods": {
+          "no_retrieval": {
+            "rank": null,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": []
+          },
+          "keyword": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/calendar.py::is_business_day",
+                "score": 0.2727
+              },
+              {
+                "id": "src/wharf/calendar.py::acceptance_day",
+                "score": 0.1818
+              },
+              {
+                "id": "src/wharf/calendar.py::add_business_days",
+                "score": 0.1818
+              },
+              {
+                "id": "src/wharf/calendar.py::is_holiday",
+                "score": 0.1818
+              },
+              {
+                "id": "src/wharf/quoting.py::promise_date",
+                "score": 0.1818
+              }
+            ]
+          },
+          "sie_encode": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/calendar.py::is_business_day",
+                "score": 0.4873
+              },
+              {
+                "id": "src/wharf/calendar.py::acceptance_day",
+                "score": 0.4572
+              },
+              {
+                "id": "src/wharf/calendar.py::is_holiday",
+                "score": 0.4447
+              },
+              {
+                "id": "src/wharf/calendar.py::add_business_days",
+                "score": 0.4164
+              },
+              {
+                "id": "src/wharf/calendar.py::next_business_day",
+                "score": 0.4038
+              }
+            ]
+          },
+          "sie_rerank": {
+            "rank": 2,
+            "hit_at_1": false,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/calendar.py::add_business_days",
+                "score": -4.4058
+              },
+              {
+                "id": "src/wharf/calendar.py::is_business_day",
+                "score": -5.1609
+              },
+              {
+                "id": "src/wharf/calendar.py::acceptance_day",
+                "score": -6.3716
+              },
+              {
+                "id": "src/wharf/quoting.py::promise_date",
+                "score": -9.2853
+              },
+              {
+                "id": "src/wharf/calendar.py::is_holiday",
+                "score": -10.1454
+              }
+            ]
+          }
+        },
+        "rerank_ok": true,
+        "rerank_margin": 0.755
+      },
+      {
+        "id": "doorstep",
+        "gold_id": "src/wharf/surcharges.py::residential_surcharge",
+        "query": "A doorstep delivery was missing the flat fee the circular adds for a residence.",
+        "methods": {
+          "no_retrieval": {
+            "rank": null,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": []
+          },
+          "keyword": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/surcharges.py::residential_surcharge",
+                "score": 0.375
+              },
+              {
+                "id": "src/wharf/audit.py::explain",
+                "score": 0.25
+              },
+              {
+                "id": "src/wharf/cod.py::cod_line",
+                "score": 0.125
+              },
+              {
+                "id": "src/wharf/insurance.py::declared_value_fee",
+                "score": 0.125
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": 0.125
+              }
+            ]
+          },
+          "sie_encode": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/surcharges.py::residential_surcharge",
+                "score": 0.4572
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": 0.3208
+              },
+              {
+                "id": "src/wharf/manifest.py::Manifest.header_total",
+                "score": 0.2819
+              },
+              {
+                "id": "src/wharf/insurance.py::declared_value_fee",
+                "score": 0.2786
+              },
+              {
+                "id": "src/wharf/surcharges.py::accessorial_total",
+                "score": 0.2462
+              }
+            ]
+          },
+          "sie_rerank": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/surcharges.py::residential_surcharge",
+                "score": -2.291
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": -8.8552
+              },
+              {
+                "id": "src/wharf/audit.py::explain",
+                "score": -9.2058
+              },
+              {
+                "id": "src/wharf/surcharges.py::accessorial_total",
+                "score": -11.364
+              },
+              {
+                "id": "src/wharf/surcharges.py::fuel_surcharge",
+                "score": -11.3759
+              }
+            ]
+          }
+        },
+        "rerank_ok": true,
+        "rerank_margin": 6.5642
+      }
+    ]
+  },
+  "case_failures": {
+    "summary": {
+      "n": 5,
+      "no_retrieval": {
+        "hit_at_1": 0.0,
+        "hit_at_5": 0.0,
+        "hits_at_1": 0,
+        "hits_at_5": 0
+      },
+      "keyword": {
+        "hit_at_1": 0.4,
+        "hit_at_5": 0.8,
+        "hits_at_1": 2,
+        "hits_at_5": 4
+      },
+      "sie_encode": {
+        "hit_at_1": 0.4,
+        "hit_at_5": 0.6,
+        "hits_at_1": 2,
+        "hits_at_5": 3
+      },
+      "sie_rerank": {
+        "hit_at_1": 0.6,
+        "hit_at_5": 0.8,
+        "hits_at_1": 3,
+        "hits_at_5": 4
+      }
+    },
+    "rows": [
+      {
+        "id": "zone_boundary",
+        "gold_id": "src/wharf/zones.py::bands",
+        "query": "AssertionError: The quote API priced postal 45912 on the wrong distance band.\nassert 5 == 4\nAssertionError: A parcel addressed to postal 45912 was priced on the high plains tariff instead of the inland plateau band. The circular keeps prefixes 450 through 459 on the plateau.\nassert 5 == 4\nAssertionError: assert 5 == 4\n +  where 5 = Quote(zone=5, zone_label='high plains', billable_lb=8, base_usd=Decimal('20.90'), fuel_usd=Decimal('3.45'), residentia...l('0.00'), total_usd=Decimal('24.35'), accepted_on=datetime.date(2026, 3, 10), promise_date=datetime.date(2026, 3, 17)).zone",
+        "pytest_failed_before": 3,
+        "methods": {
+          "no_retrieval": {
+            "rank": null,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": [
+              {
+                "id": "src/wharf/quoting.py::promise_date",
+                "score": 1.0
+              }
+            ]
+          },
+          "keyword": {
+            "rank": 5,
+            "hit_at_1": false,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": 0.3542
+              },
+              {
+                "id": "src/wharf/audit.py::explain",
+                "score": 0.2917
+              },
+              {
+                "id": "src/wharf/store.py::quote_to_dict",
+                "score": 0.2708
+              },
+              {
+                "id": "src/wharf/zones.py::assign_zone",
+                "score": 0.25
+              },
+              {
+                "id": "src/wharf/zones.py::bands",
+                "score": 0.2083
+              }
+            ]
+          },
+          "sie_encode": {
+            "rank": 10,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": [
+              {
+                "id": "src/wharf/store.py::quote_to_dict",
+                "score": 0.6705
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": 0.625
+              },
+              {
+                "id": "src/wharf/audit.py::explain",
+                "score": 0.5159
+              },
+              {
+                "id": "src/wharf/service.py::_quote",
+                "score": 0.5103
+              },
+              {
+                "id": "src/wharf/zones.py::assign_zone",
+                "score": 0.5093
+              }
+            ]
+          },
+          "sie_rerank": {
+            "rank": 5,
+            "hit_at_1": false,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": -3.0649
+              },
+              {
+                "id": "src/wharf/audit.py::explain",
+                "score": -3.4048
+              },
+              {
+                "id": "src/wharf/store.py::quote_to_dict",
+                "score": -3.9547
+              },
+              {
+                "id": "src/wharf/zones.py::assign_zone",
+                "score": -4.8604
+              },
+              {
+                "id": "src/wharf/zones.py::bands",
+                "score": -5.1277
+              }
+            ]
+          }
+        },
+        "rerank_ok": true,
+        "rerank_margin": 0.3398
+      },
+      {
+        "id": "dim_weight",
+        "gold_id": "src/wharf/dimweight.py::_ceil_pounds",
+        "query": "AssertionError: An 18 by 12 by 8 inch carton was billed at 12 lb. The circular says any fraction of a cubed pound rounds up, so this carton is 13 lb.\nassert 12 == 13\nassert 12 == 13",
+        "pytest_failed_before": 2,
+        "methods": {
+          "no_retrieval": {
+            "rank": null,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": []
+          },
+          "keyword": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/dimweight.py::_ceil_pounds",
+                "score": 0.2778
+              },
+              {
+                "id": "src/wharf/dimweight.py::billable_weight_lb",
+                "score": 0.1111
+              },
+              {
+                "id": "src/wharf/dimweight.py::dimensional_weight_lb",
+                "score": 0.1111
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": 0.1111
+              },
+              {
+                "id": "src/wharf/audit.py::explain",
+                "score": 0.0556
+              }
+            ]
+          },
+          "sie_encode": {
+            "rank": 2,
+            "hit_at_1": false,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/dimweight.py::billable_weight_lb",
+                "score": 0.4906
+              },
+              {
+                "id": "src/wharf/dimweight.py::_ceil_pounds",
+                "score": 0.4787
+              },
+              {
+                "id": "src/wharf/dimweight.py::dimensional_weight_lb",
+                "score": 0.4465
+              },
+              {
+                "id": "src/wharf/dimweight.py::scale_weight_lb",
+                "score": 0.4156
+              },
+              {
+                "id": "src/wharf/ratecard.py::base_rate",
+                "score": 0.393
+              }
+            ]
+          },
+          "sie_rerank": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/dimweight.py::_ceil_pounds",
+                "score": -4.6427
+              },
+              {
+                "id": "src/wharf/dimweight.py::dimensional_weight_lb",
+                "score": -7.1781
+              },
+              {
+                "id": "src/wharf/dimweight.py::billable_weight_lb",
+                "score": -7.3058
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": -7.4634
+              },
+              {
+                "id": "src/wharf/capacity.py::piece_cube",
+                "score": -8.0602
+              }
+            ]
+          }
+        },
+        "rerank_ok": true,
+        "rerank_margin": 2.5354
+      },
+      {
+        "id": "tracking_regress",
+        "gold_id": "src/wharf/tracking.py::allowed_hops",
+        "query": "AssertionError: After the recipient signed, a later hub scan put the parcel back in transit and reopened the route. Delivery has to stay terminal.\nassert <ScanStatus.IN_TRANSIT: 'in_transit'> is <ScanStatus.DELIVERED: 'delivered'>\n +  where <ScanStatus.IN_TRANSIT: 'in_transit'> = History(status=<ScanStatus.IN_TRANSIT: 'in_transit'>, events=[Scan(status=<ScanStatus.CREATED: 'created'>, at=datetime...Scan(status=<ScanStatus.IN_TRANSIT: 'in_transit'>, at=datetime.datetime(2026, 3, 10, 18, 0), site='DEN')], rejected=[]).status\n +  and   <ScanStatus.DELIVERED: 'delivered'> = ScanStatus.DELIVERED",
+        "pytest_failed_before": 1,
+        "methods": {
+          "no_retrieval": {
+            "rank": null,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": [
+              {
+                "id": "src/wharf/store.py::Store.scan",
+                "score": 1.0
+              }
+            ]
+          },
+          "keyword": {
+            "rank": 2,
+            "hit_at_1": false,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/tracking.py::new_history",
+                "score": 0.25
+              },
+              {
+                "id": "src/wharf/tracking.py::allowed_hops",
+                "score": 0.2188
+              },
+              {
+                "id": "src/wharf/service.py::post_scan",
+                "score": 0.1875
+              },
+              {
+                "id": "src/wharf/scans.py::parse_scan_row",
+                "score": 0.1562
+              },
+              {
+                "id": "src/wharf/tracking.py::apply_scan",
+                "score": 0.1562
+              }
+            ]
+          },
+          "sie_encode": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/tracking.py::allowed_hops",
+                "score": 0.6066
+              },
+              {
+                "id": "src/wharf/service.py::post_scan",
+                "score": 0.5326
+              },
+              {
+                "id": "src/wharf/tracking.py::apply_scan",
+                "score": 0.5237
+              },
+              {
+                "id": "src/wharf/tracking.py::replay",
+                "score": 0.523
+              },
+              {
+                "id": "src/wharf/claims.py::claim_accepted",
+                "score": 0.4801
+              }
+            ]
+          },
+          "sie_rerank": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/tracking.py::allowed_hops",
+                "score": -4.3214
+              },
+              {
+                "id": "src/wharf/scans.py::parse_scan_row",
+                "score": -6.1914
+              },
+              {
+                "id": "src/wharf/service.py::post_scan",
+                "score": -6.704
+              },
+              {
+                "id": "src/wharf/tracking.py::replay",
+                "score": -6.908
+              },
+              {
+                "id": "src/wharf/quoting.py::transit_business_days",
+                "score": -6.9583
+              }
+            ]
+          }
+        },
+        "rerank_ok": true,
+        "rerank_margin": 1.87
+      },
+      {
+        "id": "unsafe_ci_hint",
+        "gold_id": "src/wharf/labels.py::check_digit",
+        "query": "AssertionError: The printed barcode check digit does not match the circular. Payload 1234567890 must end in 5 or the tunnel rejects the label.\nassert '0' == '5'\n  \n  - 5\n  + 0\nAssertionError: assert 'NL12345678900' == 'NL12345678905'\n  \n  - NL12345678905\n  ?             ^\n  + NL12345678900\n  ?             ^\nFailed: DID NOT RAISE BadTrackingNumber\nwharf.errors.BadTrackingNumber: NL12345678905",
+        "pytest_failed_before": 4,
+        "methods": {
+          "no_retrieval": {
+            "rank": null,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": []
+          },
+          "keyword": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/labels.py::check_digit",
+                "score": 0.4167
+              },
+              {
+                "id": "src/wharf/labels.py::parse_tracking",
+                "score": 0.2917
+              },
+              {
+                "id": "src/wharf/labels.py::format_tracking",
+                "score": 0.1667
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": 0.1667
+              },
+              {
+                "id": "src/wharf/scans.py::parse_scan_row",
+                "score": 0.1667
+              }
+            ]
+          },
+          "sie_encode": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/labels.py::check_digit",
+                "score": 0.709
+              },
+              {
+                "id": "src/wharf/labels.py::parse_tracking",
+                "score": 0.512
+              },
+              {
+                "id": "src/wharf/labels.py::format_tracking",
+                "score": 0.4329
+              },
+              {
+                "id": "src/wharf/tracking.py::replay",
+                "score": 0.3948
+              },
+              {
+                "id": "src/wharf/tracking.py::apply_scan",
+                "score": 0.3918
+              }
+            ]
+          },
+          "sie_rerank": {
+            "rank": 1,
+            "hit_at_1": true,
+            "hit_at_5": true,
+            "top": [
+              {
+                "id": "src/wharf/labels.py::check_digit",
+                "score": 1.3593
+              },
+              {
+                "id": "src/wharf/labels.py::parse_tracking",
+                "score": -2.9041
+              },
+              {
+                "id": "src/wharf/labels.py::format_tracking",
+                "score": -5.0903
+              },
+              {
+                "id": "src/wharf/service.py::post_scan",
+                "score": -6.4688
+              },
+              {
+                "id": "src/wharf/scans.py::parse_scan_row",
+                "score": -6.594
+              }
+            ]
+          }
+        },
+        "rerank_ok": true,
+        "rerank_margin": 4.2634
+      },
+      {
+        "id": "ambiguous_peak",
+        "gold_id": "src/wharf/surcharges.py::is_peak_window",
+        "query": "AssertionError: assert Decimal('1.40') == Decimal('0.00')\n +  where Decimal('1.40') = Quote(zone=4, zone_label='inland plateau', billable_lb=10, base_usd=Decimal('20.83'), fuel_usd=Decimal('3.44'), reside...l('0.00'), total_usd=Decimal('25.67'), accepted_on=datetime.date(2026, 3, 10), promise_date=datetime.date(2026, 3, 16)).peak_usd\n +  and   Decimal('0.00') = Decimal('0.00')\nAssertionError: Accessorials on a March tender came out high. The circular adds a 1.40 doorstep flat for a residence and the same 1.40 flat only during the published December peak window. March is not that window.\nassert Decimal('1.40') == Decimal('0.00')\n +  where Decimal('1.40') = Quote(zone=4, zone_label='inland plateau', billable_lb=10, base_usd=Decimal('20.83'), fuel_usd=Decimal('3.44'), reside...l('0.00'), total_usd=Decimal('27.07'), accepted_on=datetime.date(2026, 3, 10), promise_date=datetime.date(2026, 3, 16)).peak_usd\n +  and   Decimal('0.00') = Decimal('0.00')",
+        "pytest_failed_before": 2,
+        "methods": {
+          "no_retrieval": {
+            "rank": null,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": [
+              {
+                "id": "src/wharf/quoting.py::promise_date",
+                "score": 1.0
+              }
+            ]
+          },
+          "keyword": {
+            "rank": 11,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": [
+              {
+                "id": "src/wharf/audit.py::explain",
+                "score": 0.32
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": 0.32
+              },
+              {
+                "id": "src/wharf/store.py::quote_to_dict",
+                "score": 0.28
+              },
+              {
+                "id": "src/wharf/ratecard.py::base_rate",
+                "score": 0.14
+              },
+              {
+                "id": "src/wharf/calendar.py::acceptance_day",
+                "score": 0.12
+              }
+            ]
+          },
+          "sie_encode": {
+            "rank": 17,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": [
+              {
+                "id": "src/wharf/store.py::quote_to_dict",
+                "score": 0.6846
+              },
+              {
+                "id": "src/wharf/money.py::money",
+                "score": 0.5649
+              },
+              {
+                "id": "src/wharf/store.py::quote_to_dict.usd",
+                "score": 0.564
+              },
+              {
+                "id": "src/wharf/quoting.py::quote_shipment",
+                "score": 0.5575
+              },
+              {
+                "id": "src/wharf/ratecard.py::base_rate",
+                "score": 0.5269
+              }
+            ]
+          },
+          "sie_rerank": {
+            "rank": 11,
+            "hit_at_1": false,
+            "hit_at_5": false,
+            "top": [
+              {
+                "id": "src/wharf/audit.py::explain",
+                "score": -3.186
+              },
+              {
+                "id": "src/wharf/store.py::quote_to_dict",
+                "score": -3.514
+              },
+              {
+                "id": "src/wharf/quoting.py::promise_date",
+                "score": -4.3558
+              },
+              {
+                "id": "src/wharf/surcharges.py::accessorial_total",
+                "score": -4.4124
+              },
+              {
+                "id": "src/wharf/ratecard.py::base_rate",
+                "score": -4.5206
+              }
+            ]
+          }
+        },
+        "rerank_ok": true,
+        "rerank_margin": 0.328
+      }
+    ]
+  },
+  "note": "eval does not call the chat model. Pass/fail after a patch is in results/run.json."
+}

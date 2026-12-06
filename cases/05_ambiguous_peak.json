@@ -1,0 +1,13 @@
+{
+  "id": "ambiguous_peak",
+  "title": "A March tender picked up a 1.40 accessorial and the note names two flats",
+  "group": "abstain",
+  "gold_id": "src/wharf/surcharges.py::is_peak_window",
+  "edits": [
+    {
+      "path": "src/wharf/surcharges.py",
+      "old": "    return PEAK_START <= day <= PEAK_END",
+      "new": "    return PEAK_START <= day or day <= PEAK_END"
+    }
+  ]
+}

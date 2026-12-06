@@ -1,0 +1,62 @@
+[
+  {
+    "id": "plateau",
+    "gold_id": "src/wharf/zones.py::bands",
+    "query": "A parcel addressed to postal 45912 was priced on the high plains tariff instead of the inland plateau band."
+  },
+  {
+    "id": "cube",
+    "gold_id": "src/wharf/dimweight.py::_ceil_pounds",
+    "query": "An 18 by 12 by 8 inch carton was billed at 12 lb instead of rounding the cubed fraction up to the next pound."
+  },
+  {
+    "id": "delivery",
+    "gold_id": "src/wharf/tracking.py::allowed_hops",
+    "query": "After the recipient signed, a later hub scan put the parcel back in transit and reopened the route."
+  },
+  {
+    "id": "cutoff",
+    "gold_id": "src/wharf/calendar.py::acceptance_day",
+    "query": "A Friday tender after the local desk closed was given a promise that ignored the cutoff and did not roll to the next working day."
+  },
+  {
+    "id": "fuel",
+    "gold_id": "src/wharf/surcharges.py::fuel_surcharge",
+    "query": "The line haul matched the matrix but the fuel percentage on the invoice did not match this month's published factor."
+  },
+  {
+    "id": "check",
+    "gold_id": "src/wharf/labels.py::check_digit",
+    "query": "The printed barcode number fails the carrier check digit, so the sort tunnel rejected the label."
+  },
+  {
+    "id": "claim",
+    "gold_id": "src/wharf/claims.py::claim_accepted",
+    "query": "A damage report filed 11 days after delivery was accepted even though the rules close claims on day 10."
+  },
+  {
+    "id": "oversize",
+    "gold_id": "src/wharf/surcharges.py::oversize_surcharge",
+    "query": "A piece whose length plus girth was 130 inches was rated as an ordinary parcel with no bulky fee."
+  },
+  {
+    "id": "manifest",
+    "gold_id": "src/wharf/manifest.py::Manifest.header_total",
+    "query": "The trailer header total does not equal the sum of the shipment charges on the same manifest."
+  },
+  {
+    "id": "address",
+    "gold_id": "src/wharf/address.py::normalize_address",
+    "query": "Unit 4B stayed on the street line and the suffix ST was not expanded, so the row missed the delivery file."
+  },
+  {
+    "id": "holiday",
+    "gold_id": "src/wharf/calendar.py::is_business_day",
+    "query": "Christmas fell on a Friday and the promise engine still counted that holiday as a working day."
+  },
+  {
+    "id": "doorstep",
+    "gold_id": "src/wharf/surcharges.py::residential_surcharge",
+    "query": "A doorstep delivery was missing the flat fee the circular adds for a residence."
+  }
+]

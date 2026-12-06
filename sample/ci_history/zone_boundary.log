@@ -1,0 +1,32 @@
+............................F.......F...F                                [100%]
+=================================== FAILURES ===================================
+___________________ test_health_and_boundary_quote_over_http ___________________
+tests/test_scans_and_service.py:34: in test_health_and_boundary_quote_over_http
+    assert body["zone"] == 4, (
+E   AssertionError: The quote API priced postal 45912 on the wrong distance band.
+E   assert 5 == 4
+________________ test_inland_boundary_postal_uses_plateau_band _________________
+tests/test_zones.py:19: in test_inland_boundary_postal_uses_plateau_band
+    assert zone == 4, (
+E   AssertionError: A parcel addressed to postal 45912 was priced on the high plains tariff instead of the inland plateau band. The circular keeps prefixes 450 through 459 on the plateau.
+E   assert 5 == 4
+_______________ test_quote_uses_plateau_band_for_boundary_postal _______________
+tests/test_zones.py:49: in test_quote_uses_plateau_band_for_boundary_postal
+    assert quote.zone == 4
+E   AssertionError: assert 5 == 4
+E    +  where 5 = Quote(zone=5, zone_label='high plains', billable_lb=8, base_usd=Decimal('20.90'), fuel_usd=Decimal('3.45'), residentia...l('0.00'), total_usd=Decimal('24.35'), accepted_on=datetime.date(2026, 3, 10), promise_date=datetime.date(2026, 3, 17)).zone
+=============================== warnings summary ===============================
+../...venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10
+  .venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:10: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+    from opentelemetry._logs import Logger, LoggerProvider, SeverityNumber
+
+../...venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  .venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_scans_and_service.py::test_health_and_boundary_quote_over_http
+FAILED tests/test_zones.py::test_inland_boundary_postal_uses_plateau_band - A...
+FAILED tests/test_zones.py::test_quote_uses_plateau_band_for_boundary_postal
+
